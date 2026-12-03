@@ -143,6 +143,14 @@ EOF
     assert_equal expected, exception.message
   end
 
+  def test_unclosed_comment_tag
+    ["{{!", "a {{! comment", "{{={{="].each do |template|
+      assert_raises Mustache::Parser::SyntaxError do
+        Mustache::Parser.new.compile(template)
+      end
+    end
+  end
+
   def test_illegal_content
     lexer = Mustache::Parser.new
     exception = assert_raises Mustache::Parser::SyntaxError do

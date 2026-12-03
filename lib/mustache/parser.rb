@@ -192,6 +192,9 @@ EOF
       # other tags (such as variables) are more strict.
       content = content_tags(type, current_ctag_regex)
 
+      # A comment or delimiter tag with no closing delimiter.
+      error "Unclosed tag" if content.nil?
+
       # We found {{ but we can't figure out what's going on inside.
       error "Illegal content in tag" if content.empty?
 
